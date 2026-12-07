@@ -59,12 +59,17 @@ pipeline {
                 stage('Build Main App Image') {
                     steps {
                         script {
-                            docker_build(
-                                imageName: env.DOCKER_IMAGE_NAME,
-                                imageTag: env.DOCKER_IMAGE_TAG,
-                                dockerfile: 'Dockerfile',
-                                context: '.'
-                            )
+                            echo "Building Docker image: ${env.DOCKER_IMAGE_NAME}:${env.DOCKER_IMAGE_TAG} using Dockerfile"
+    
+                            sh """
+                                DOCKER_BUILDKIT=1 docker build -t ${env.DOCKER_IMAGE_NAME}:${env.DOCKER_IMAGE_TAG} -t ${env.DOCKER_IMAGE_NAME}:latest -f Dockerfile .
+                            """
+                            // docker_build(
+                            //     imageName: env.DOCKER_IMAGE_NAME,
+                            //     imageTag: env.DOCKER_IMAGE_TAG,
+                            //     dockerfile: 'Dockerfile',
+                            //     context: '.'
+                            // )
                         }
                     }
                 }
@@ -72,12 +77,17 @@ pipeline {
                 stage('Build Migration Image') {
                     steps {
                         script {
-                            docker_build(
-                                imageName: env.DOCKER_MIGRATION_IMAGE_NAME,
-                                imageTag: env.DOCKER_IMAGE_TAG,
-                                dockerfile: 'scripts/Dockerfile.migration',
-                                context: '.'
-                            )
+                            echo "Building Docker migration image: ${env.DOCKER_MIGRATION_IMAGE_NAME}:${env.DOCKER_IMAGE_TAG} using scripts/Dockerfile.migration"
+    
+                            sh """
+                                DOCKER_BUILDKIT=1 docker build -t ${env.DOCKER_MIGRATION_IMAGE_NAME}:${env.DOCKER_IMAGE_TAG} -t ${env.DOCKER_MIGRATION_IMAGE_NAME}:latest -f scripts/Dockerfile.migration .
+                            """
+                            // docker_build(
+                            //     imageName: env.DOCKER_MIGRATION_IMAGE_NAME,
+                            //     imageTag: env.DOCKER_IMAGE_TAG,
+                            //     dockerfile: 'scripts/Dockerfile.migration',
+                            //     context: '.'
+                            // )
                         }
                     }
                 }

@@ -16,6 +16,16 @@ spec:
     # secretName: qbshop-tls
   rules:
   # - host: qbshop.ishwarrugs.shop
+  #   http:
+  #     paths:
+  #     - path: /
+  #       pathType: Prefix
+  #       backend:
+  #         service:
+  #           name: qbshop-service
+  #           port:
+  #             number: 80
+  - host: a0247e9326f7b4001b794c6dcff8eb6d-1722249620.ap-south-1.elb.amazonaws.com
     http:
       paths:
       - path: /
